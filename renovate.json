@@ -5,7 +5,7 @@
   "minimumReleaseAge": "14 days",
   "packageRules": [
     {
-      "matchCategories": ["js"],
+      "matchCategories": ["php"],
       "rangeStrategy": "pin"
     }
   ],
