@@ -1,20 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
-  "labels": [
-    "dependencies"
-  ],
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
   "minimumReleaseAge": "14 days",
   "packageRules": [
     {
       "matchCategories": ["js"],
       "rangeStrategy": "pin"
     }
-  ],
-  "postUpdateOptions": [
-    "composerWithAll"
   ],
   "prConcurrentLimit": 4,
   "timezone": "Europe/Paris"
