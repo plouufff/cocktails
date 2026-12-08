@@ -22,9 +22,9 @@ class IngredientFixtures extends Fixture implements DependentFixtureInterface, F
     {
         $data = [
             'alcohol' => ['cointreau', 'gin', 'cachaça', 'rhum blanc', 'tequila', 'vodka'],
-            'soft' => ['perrier', 'tonic', 'cola'],
+            'soft' => ['perrier', 'tonic', 'cola', 'ginger beer'],
             'fruit_and_vegetable' => [
-                'citron', 'jus de citron', 'citron vert', 'menthe', 'ananas', 'noix de coco râpée', 'lait de coco',
+                'citron', 'jus de citron', 'citron vert', 'jus de citron vert', 'menthe', 'ananas', 'noix de coco râpée', 'lait de coco',
                 'jus d\'ananas', 'jus de tomate', 'sel de céleri',
             ],
             'other' => ['cassonade', 'sirop de sucre de canne', 'sucre de canne', 'tabasco', 'worcestershire sauce'],

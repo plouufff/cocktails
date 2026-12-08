@@ -43,6 +43,8 @@ class CocktailCrudController extends AbstractCrudController
         yield CollectionField::new('cocktailIngredients', 'cocktails.ingredients')
             ->allowAdd()->setEntryType(CocktailIngredientType::class)->hideOnIndex();
         yield ArrayField::new('recipeSteps', 'cocktails.recipe')->hideOnIndex();
+        yield AssociationField::new('variants', 'cocktails.variants')
+            ->setFormTypeOption('by_reference', false)->hideOnIndex();
         yield DateTimeField::new('createdAt', 'shared.createdAt')
             ->setFormat(DateTimeField::FORMAT_SHORT, DateTimeField::FORMAT_SHORT)->hideOnForm();
         yield DateTimeField::new('updatedAt', 'shared.updatedAt')

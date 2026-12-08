@@ -31,6 +31,12 @@ class CocktailIngredientFixtures extends Fixture implements DependentFixtureInte
             ['cocktail' => 'caïpirinha', 'ingr' => 'cachaça', 'qty' => 2, 'measure' => 'maxi'],
             ['cocktail' => 'caïpirinha', 'ingr' => 'sirop de sucre de canne', 'qty' => 1, 'measure' => 'maxi'],
             ['cocktail' => 'caïpirinha', 'ingr' => 'citron vert', 'qty' => 1, 'measure' => null],
+            ['cocktail' => 'london mule', 'ingr' => 'gin', 'qty' => 1, 'measure' => 'maxi'],
+            ['cocktail' => 'london mule', 'ingr' => 'ginger beer', 'qty' => 3, 'measure' => 'maxi'],
+            ['cocktail' => 'london mule', 'ingr' => 'jus de citron vert', 'qty' => 1, 'measure' => 'cl'],
+            ['cocktail' => 'moscow mule', 'ingr' => 'vodka', 'qty' => 1, 'measure' => 'maxi'],
+            ['cocktail' => 'moscow mule', 'ingr' => 'ginger beer', 'qty' => 3, 'measure' => 'maxi'],
+            ['cocktail' => 'moscow mule', 'ingr' => 'jus de citron vert', 'qty' => 1, 'measure' => 'cl'],
         ];
 
         foreach ($cocktailsIngredients as $cocktailsIngredient) {
