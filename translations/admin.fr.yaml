@@ -28,6 +28,7 @@ cocktails:
   plural: Cocktails
   recipe: Recette
   singular: Cocktail
+  variants: Variants
 
 cocktail_ingredients:
   quantity: Quantité
@@ -44,4 +45,3 @@ ingredient_categories:
 users:
   singular: Utilisateur
   plural: Utilisateurs
-

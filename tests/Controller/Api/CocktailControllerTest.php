@@ -19,16 +19,40 @@ class CocktailControllerTest extends WebTestCase
             $client->getResponse()->getContent(),
             json_encode([
                 [
-                    'id' => 1,
                     'name' => 'collins',
                     'slug' => 'collins',
                     'ingredients' => ['gin', 'jus de citron', 'sirop de sucre de canne', 'perrier', 'menthe', 'citron'],
+                    'variants' => [],
                 ],
                 [
-                    'id' => 2,
                     'name' => 'caïpirinha',
                     'slug' => 'caipirinha',
                     'ingredients' => ['cachaça', 'sirop de sucre de canne', 'citron vert'],
+                    'variants' => [],
+                ],
+                [
+                    'name' => 'london mule',
+                    'slug' => 'london-mule',
+                    'ingredients' => ['gin', 'ginger beer', 'jus de citron vert'],
+                    'variants' => [
+                        [
+                            'name' => 'moscow mule',
+                            'slug' => 'moscow-mule',
+                            'ingredients' => ['vodka', 'ginger beer', 'jus de citron vert'],
+                        ],
+                    ],
+                ],
+                [
+                    'name' => 'moscow mule',
+                    'slug' => 'moscow-mule',
+                    'ingredients' => ['vodka', 'ginger beer', 'jus de citron vert'],
+                    'variants' => [
+                        [
+                            'name' => 'london mule',
+                            'slug' => 'london-mule',
+                            'ingredients' => ['gin', 'ginger beer', 'jus de citron vert'],
+                        ],
+                    ],
                 ],
             ])
         );
@@ -37,17 +61,17 @@ class CocktailControllerTest extends WebTestCase
     public function testListWithIngredientQueryParameter(): void
     {
         $client = static::createClient(server: ['HTTP_HOST' => 'api.test.domain']);
-        $client->request(method: 'GET', uri: '/cocktails?ingredient=gin');
+        $client->request(method: 'GET', uri: '/cocktails?ingredient=cachaca');
 
         $this->assertResponseIsSuccessful();
         $this->assertJsonStringEqualsJsonString(
             $client->getResponse()->getContent(),
             json_encode([
                 [
-                    'id' => 1,
-                    'name' => 'collins',
-                    'slug' => 'collins',
-                    'ingredients' => ['gin', 'jus de citron', 'sirop de sucre de canne', 'perrier', 'menthe', 'citron'],
+                    'name' => 'caïpirinha',
+                    'slug' => 'caipirinha',
+                    'ingredients' => ['cachaça', 'sirop de sucre de canne', 'citron vert'],
+                    'variants' => [],
                 ],
             ])
         );
@@ -62,7 +86,6 @@ class CocktailControllerTest extends WebTestCase
         $this->assertJsonStringEqualsJsonString(
             $client->getResponse()->getContent(),
             json_encode([
-                'id' => 2,
                 'name' => 'caïpirinha',
                 'recipeSteps' => [
                     'caïpirinha-recipe-step1',
@@ -74,6 +97,7 @@ class CocktailControllerTest extends WebTestCase
                     ['measure' => 'maxi', 'quantity' => 1, 'name' => 'sirop de sucre de canne'],
                     ['measure' => null, 'quantity' => 1, 'name' => 'citron vert'],
                 ],
+                'variants' => [],
             ])
         );
     }

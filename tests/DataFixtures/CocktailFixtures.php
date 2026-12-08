@@ -18,29 +18,15 @@ class CocktailFixtures extends Fixture implements FixtureGroupInterface
 
     public function load(ObjectManager $manager): void
     {
-        $data = [
-            [
-                'name' => 'collins',
-                'recipeSteps' => [
-                    'collins-recipe-step1',
-                    'collins-recipe-step2',
-                ],
-            ],
-            [
-                'name' => 'caïpirinha',
-                'recipeSteps' => [
-                    'caïpirinha-recipe-step1',
-                    'caïpirinha-recipe-step2',
-                ],
-            ],
-        ];
+        $collins = new Cocktail()->setName('collins')->setRecipeSteps(['collins-recipe-step1', 'collins-recipe-step2']);
+        $caipirinha = new Cocktail()->setName('caïpirinha')->setRecipeSteps(['caïpirinha-recipe-step1', 'caïpirinha-recipe-step2']);
+        $londonMule = new Cocktail()->setName('london mule')->setRecipeSteps(['london-mule-recipe-step1', 'london-mule-recipe-step2']);
+        $moscowMule = new Cocktail()->setName('moscow mule')->setRecipeSteps(['moscow-mule-recipe-step1', 'moscow-mule-recipe-step2'])->addVariant($londonMule);
 
-        foreach ($data as $cocktail) {
-            $newCocktail = new Cocktail()
-                ->setName($cocktail['name'])
-                ->setRecipeSteps($cocktail['recipeSteps']);
+        $cocktails = [$collins, $caipirinha, $londonMule, $moscowMule];
 
-            $manager->persist($newCocktail);
+        foreach ($cocktails as $cocktail) {
+            $manager->persist($cocktail);
         }
         $manager->flush();
     }
