@@ -25,7 +25,7 @@ services:
       TRUSTED_PROXIES: ${TRUSTED_PROXIES}
 
   database:
-    image: postgres:18
+    image: postgres:19
     hostname: postgres
     volumes:
       - ./.data:/var/lib/postgresql
