@@ -20,23 +20,12 @@ class CocktailApiNormalizer implements NormalizerInterface
             return [];
         }
 
-        $mapIngredient = function ($cocktailIngredient) use ($format, $context): array|string {
-            if (isset($context['groups']) && in_array('cocktail:details', $context['groups'])) {
-                return $this->cocktailIngredientApiNormalizer->normalize($cocktailIngredient, $format, $context);
-            }
+        $normalizedData = $this->minimalNormalize($data, $format, $context);
 
-            return $cocktailIngredient->getIngredient()->getName();
-        };
-
-        $normalizedData = [
-            'id' => $data->getId(),
-            'name' => $data->getName(),
-            'slug' => $data->getSlug(),
-            'ingredients' => array_map(
-                $mapIngredient,
-                $data->getCocktailIngredients()->getValues()
-            ),
-        ];
+        $normalizedData['variants'] = array_map(
+            fn ($cocktail) => $this->minimalNormalize($cocktail),
+            $data->getVariants()->getValues()
+        );
 
         if (isset($context['groups']) && in_array('cocktail:details', $context['groups'])) {
             $normalizedData['recipeSteps'] = $data->getRecipeSteps();
@@ -54,6 +43,26 @@ class CocktailApiNormalizer implements NormalizerInterface
     {
         return [
             Cocktail::class => true,
+        ];
+    }
+
+    private function minimalNormalize(Cocktail $cocktail, ?string $format = null, array $context = []): array
+    {
+        $mapIngredient = function ($cocktailIngredient) use ($format, $context): array|string {
+            if (isset($context['groups']) && in_array('cocktail:details', $context['groups'])) {
+                return $this->cocktailIngredientApiNormalizer->normalize($cocktailIngredient, $format, $context);
+            }
+
+            return $cocktailIngredient->getIngredient()->getName();
+        };
+
+        return [
+            'name' => $cocktail->getName(),
+            'slug' => $cocktail->getSlug(),
+            'ingredients' => array_map(
+                $mapIngredient,
+                $cocktail->getCocktailIngredients()->getValues()
+            ),
         ];
     }
 }

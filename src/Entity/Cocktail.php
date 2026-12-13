@@ -37,6 +37,15 @@ class Cocktail
     #[ORM\OneToMany(targetEntity: CocktailIngredient::class, mappedBy: 'cocktail', orphanRemoval: true, cascade: ['persist'])]
     private Collection $cocktailIngredients;
 
+    /**
+     * @var Collection<int, self>
+     */
+    #[ORM\ManyToMany(targetEntity: self::class)]
+    #[ORM\JoinTable(name: 'cocktail_variant')]
+    #[ORM\JoinColumn(name: 'cocktail_id', referencedColumnName: 'id')]
+    #[ORM\InverseJoinColumn(name: 'variant_id', referencedColumnName: 'id')]
+    private Collection $variants;
+
     public function __toString(): string
     {
         return $this->name;
@@ -45,6 +54,7 @@ class Cocktail
     public function __construct()
     {
         $this->cocktailIngredients = new ArrayCollection();
+        $this->variants = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -110,6 +120,33 @@ class Cocktail
             if ($cocktailIngredient->getCocktail() === $this) {
                 $cocktailIngredient->setCocktail(null);
             }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getVariants(): Collection
+    {
+        return $this->variants;
+    }
+
+    public function addVariant(self $variant): static
+    {
+        if (!$this->variants->contains($variant)) {
+            $this->variants->add($variant);
+            $variant->variants->add($this);
+        }
+
+        return $this;
+    }
+
+    public function removeVariant(self $variant): static
+    {
+        if ($this->variants->removeElement($variant)) {
+            $variant->variants->removeElement($this);
         }
 
         return $this;
